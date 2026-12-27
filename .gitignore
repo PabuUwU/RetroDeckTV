@@ -1,0 +1,82 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+*.sfc
+*.smc
+*.so
+*.apk
+*.aab
+*.p12
+*.jks
+*.keystore
+*.dpapi
+*.pem
+*.key
+*.env
+*.zip
+*.tar
+*.rds
+*.sav
+*.dsv
+*.nds
+*.nes
+*.gb
+*.gba
+*.gbc
+*.n64
+*.z64
+*.v64
+*.3ds
+*.3dsx
+*.cci
+*.cxi
+/android/app/src/main/assets/
+/android/app/src/main/jniLibs/
+# Scripts privados del prototipo con núcleos integrados
+/tool/build-snes.ps1
+/tool/get-cores.ps1
+/tool/core-hashes.json
+/tool/load-game.ps1
