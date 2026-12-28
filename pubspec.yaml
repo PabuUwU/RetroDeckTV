@@ -1,7 +1,7 @@
 name: retrodecktv
 description: "RetroDeck TV · Sala local y controles para Android TV."
 publish_to: 'none'
-version: 0.3.0+3
+version: 0.3.1+4
 
 environment:
   sdk: ^3.11.5

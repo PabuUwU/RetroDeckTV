@@ -108,27 +108,28 @@ class _GameViewState extends State<GameView> {
         alignment: Alignment.center,
         fit: StackFit.expand,
         children: [
-          Center(
-            child: texture == null
-                ? const Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      CircularProgressIndicator(),
-                      SizedBox(height: 18),
-                      Text('Preparando el juego…'),
-                      Text(
-                        'La primera vez se descarga y verifica el núcleo de Libretro.',
+          if (error == null)
+            Center(
+              child: texture == null
+                  ? const Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CircularProgressIndicator(),
+                        SizedBox(height: 18),
+                        Text('Preparando el juego…'),
+                        Text(
+                          'La primera vez se descarga y verifica el núcleo de Libretro.',
+                        ),
+                      ],
+                    )
+                  : AspectRatio(
+                      aspectRatio: ratio,
+                      child: Texture(
+                        textureId: texture!,
+                        filterQuality: FilterQuality.none,
                       ),
-                    ],
-                  )
-                : AspectRatio(
-                    aspectRatio: ratio,
-                    child: Texture(
-                      textureId: texture!,
-                      filterQuality: FilterQuality.none,
                     ),
-                  ),
-          ),
+            ),
           if (room.paused && waiting != true)
             const Center(
               child: Chip(

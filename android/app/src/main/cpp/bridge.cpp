@@ -413,3 +413,16 @@ Java_dev_retrodecktv_app_Emulator_change(JNIEnv* env,jobject,jstring command) {
         if(!s.empty()) core.cheat_set(0,true,s.c_str());
     }
 }
+
+extern "C" JNIEXPORT jstring JNICALL
+Java_dev_retrodecktv_app_Cores_processAbi(JNIEnv* env,jobject) {
+#if defined(__aarch64__)
+    return env->NewStringUTF("arm64-v8a");
+#elif defined(__arm__)
+    return env->NewStringUTF("armeabi-v7a");
+#elif defined(__x86_64__)
+    return env->NewStringUTF("x86_64");
+#else
+#error Unsupported RetroDeck TV ABI
+#endif
+}

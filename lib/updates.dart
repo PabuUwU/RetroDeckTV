@@ -104,7 +104,9 @@ class _AboutState extends State<_About> {
       ),
       FilledButton(
         autofocus: true,
-        onPressed: busy ? null : () => request(next.isEmpty ? 'check' : next),
+        onPressed: () {
+          if (!busy) request(next.isEmpty ? 'check' : next);
+        },
         child: Text(
           next.isEmpty ? 'Buscar actualización' : 'Descargar e instalar',
         ),

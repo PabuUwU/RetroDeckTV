@@ -1,8 +1,6 @@
 package dev.retrodecktv.app
 
 import android.content.Context
-import android.os.Build
-import android.os.Process
 import android.util.Base64
 import java.io.File
 import java.io.InputStream
@@ -57,8 +55,10 @@ class Cores(private val context:Context) {
     // Libretro Android buildbot, production key d28989b6af403a92.
     // https://github.com/libretro/RetroArch/blob/master/core_signing_keys.h
     private val spki="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9TR0iwCclC7HapraV4ZrA8R2iqq+tsKd4Dm9EsRAXBVkRUqUsvvpT+iuSGBqYplhNgUI0Lh7N+jH0zQ8bqFeKw=="
-    private val abi=if(Process.is64Bit()) Build.SUPPORTED_64_BIT_ABIS.first() else Build.SUPPORTED_32_BIT_ABIS.first()
-    private val dir=File(context.noBackupFilesDir,"cores/$abi")
+    // A device may advertise multiple 64-bit ABIs. Match the loaded JNI bridge.
+    private external fun processAbi():String
+    private val abi by lazy { processAbi() }
+    private val dir by lazy { File(context.noBackupFilesDir,"cores/$abi") }
 
     // RACSIG01 carries fixed-width r and s. Android's ECDSA provider takes DER.
     private fun valid(file:File,name:String,record:ByteArray):Boolean {
